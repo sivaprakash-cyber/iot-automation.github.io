@@ -1,0 +1,372 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <title>IoT Readings</title>
+  <meta name="description" content=" IoT Readings of this page">
+   
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src='mqttws31.js' type='text/javascript'></script> 
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+    <!-- https://api.cloudmqtt.com/sso/js/mqttws31.js --> 
+    <script src="raphael-2.1.4.min.js"></script>
+    <script src="justgage.js"></script>
+   
+ 
+  
+  <style>
+  
+   .a200x160px{
+    
+    width: 100%;
+    height: 550%;
+    
+    }
+  
+    /* Remove the navbar's default margin-bottom and rounded borders */ 
+    .navbar {
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+    
+            .btn {
+           /* background-color: DodgerBlue;*/
+           background-color:  #78e1ff;
+            border: none;
+            color: white;
+            padding: 12px 16px;
+            font-size: 16px;
+            cursor: pointer;
+                }
+                
+        /* Darker background on mouse-over */
+        .btn:hover {
+            background-color: RoyalBlue;
+                        }
+    
+    /* Add a gray background color and some padding to the footer */
+    footer {
+      background-color: #f2f2f2;
+      padding: 25px;
+    }
+    
+  .carousel-inner img {
+      width: 100%; /* Set width to 100% */
+      margin: auto;
+      min-height:100px;
+  }
+
+  /* Hide the carousel text when the screen is less than 600 pixels wide http://115.243.147.107:5938/(S(qf1yxgznbrdgdmmrt1ok3q40))/CompuOffice/UserManagement/ResetPwd.aspx?ENCm7f_aM5_-YMFK1IlcmgLF52knWXBAMK8URDFdFRp1mYQ4ef4Rpe016k7uR8vhlQGz8oVccYSNUdnnkclP-17gSoSUP-wiZj3 */
+  @media (max-width: 600px) {
+    .carousel-caption {
+      display: none; 
+    }
+  }
+  </style>
+</head>
+<body>
+                
+                <nav class="navbar navbar-inverse">
+                 
+                       <a class="navbar-brand" href="#">IoT Readings</a>
+                 
+                  
+                </nav>
+                
+                <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                    <!-- Indicators -->
+                    <ol class="carousel-indicators">
+                      <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                      <li data-target="#myCarousel" data-slide-to="1"></li>
+                    </ol>
+                
+                    <!-- Wrapper for slides -->
+                    <div class="carousel-inner" role="listbox">
+                      <div class="item active">
+                        <img src="ipad.jpg" alt="Image" title="IoT Readings">
+                        <div class="carousel-caption">
+                         </div>      
+                      </div>
+                
+                      <div class="item">
+                        <img src="lamp.jpg" alt="Image" title="IoT Readings">
+                        <div class="carousel-caption"></div>      
+                      </div>
+                    </div>
+                </div>
+                
+                    <!-- Left and right controls -->
+                    <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+                      <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                      <span class="sr-only">Previous</span>
+                    </a>
+                    
+                    <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+                      <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                      <span class="sr-only">Next</span>
+                    </a>
+                  
+                  
+  <div class="container text-center">   
+                
+                
+                         <div id="gauge" class="a200x160px"></div>
+                      
+                      <h3>What We Do</h3><br>
+                  
+  
+                 <div class="row">
+                  
+                	 <div>
+                            
+                                <!-- License: CC Attribution. Made by vectordoodle: https://vectordoodle.gumroad.com/l/FOCLd -->
+                              <a>  <svg width="100px" height="60px" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path id ="led1" d="M170.775 263.266C45.3695 89.9489 351.415 57.2556 235.074 265" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.927 294.786C208.714 303.727 197.077 301.397 183.349 292.717" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.931 323.947C209.382 329.705 191.961 332.227 179.771 321.113" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led1" opacity="0.503384" d="M200.609 264.023C205.622 256.118 213.14 177.545 195.739 180.506C177.592 183.597 183.172 214.637 200.609 217.109C230.615 221.366 231.089 172.082 212.779 191.558C204.814 200.032 202.007 211.527 194.927 220.563" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led1" opacity="0.503384" d="M216.241 90.0703C218.01 84.0801 217.416 77.9769 218.486 72" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led1" opacity="0.503384" d="M146.354 105.559C143.63 101.989 141.597 97.8004 139.193 93.9424" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led1" opacity="0.503384" d="M112.935 173.969C108.795 172.811 104.705 171.16 101 168.806" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led1" opacity="0.503384" d="M271.67 121.048C275.349 119.093 278.89 116.852 282.411 114.595" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led1" opacity="0.503384" d="M283.009 191.451C288.327 192.179 293.385 190.905 298.524 189.832" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg></a>
+                    
+                            
+                               
+                                 
+        
+                                 <button class="btn" onclick='Sent1("ON")'>LED1 ON</button><a id ="Digital1">-</a>
+                                 <button class="btn" onclick='Sent1("OFF")'>LED1 OFF</button><br><br> 
+                                 
+                              <a>  <svg width="100px" height="60px" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path id ="led2" d="M170.775 263.266C45.3695 89.9489 351.415 57.2556 235.074 265" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.927 294.786C208.714 303.727 197.077 301.397 183.349 292.717" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.931 323.947C209.382 329.705 191.961 332.227 179.771 321.113" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led2" opacity="0.503384" d="M200.609 264.023C205.622 256.118 213.14 177.545 195.739 180.506C177.592 183.597 183.172 214.637 200.609 217.109C230.615 221.366 231.089 172.082 212.779 191.558C204.814 200.032 202.007 211.527 194.927 220.563" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led2" opacity="0.503384" d="M216.241 90.0703C218.01 84.0801 217.416 77.9769 218.486 72" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led2" opacity="0.503384" d="M146.354 105.559C143.63 101.989 141.597 97.8004 139.193 93.9424" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led2" opacity="0.503384" d="M112.935 173.969C108.795 172.811 104.705 171.16 101 168.806" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led2" opacity="0.503384" d="M271.67 121.048C275.349 119.093 278.89 116.852 282.411 114.595" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led2" opacity="0.503384" d="M283.009 191.451C288.327 192.179 293.385 190.905 298.524 189.832" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg></a>
+                             
+                                 <button class="btn" onclick='Sent2("AA")'>LED2 ON</button><a id ="Digital2">-</a>
+                                 <button class="btn" onclick='Sent2("BB")'>LED2 OFF</button><br><br>
+                             
+                             
+                              <a>  <svg width="100px" height="60px" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path id ="led3" d="M170.775 263.266C45.3695 89.9489 351.415 57.2556 235.074 265" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.927 294.786C208.714 303.727 197.077 301.397 183.349 292.717" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.931 323.947C209.382 329.705 191.961 332.227 179.771 321.113" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led3" opacity="0.503384" d="M200.609 264.023C205.622 256.118 213.14 177.545 195.739 180.506C177.592 183.597 183.172 214.637 200.609 217.109C230.615 221.366 231.089 172.082 212.779 191.558C204.814 200.032 202.007 211.527 194.927 220.563" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led3" opacity="0.503384" d="M216.241 90.0703C218.01 84.0801 217.416 77.9769 218.486 72" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led3" opacity="0.503384" d="M146.354 105.559C143.63 101.989 141.597 97.8004 139.193 93.9424" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led3" opacity="0.503384" d="M112.935 173.969C108.795 172.811 104.705 171.16 101 168.806" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led3" opacity="0.503384" d="M271.67 121.048C275.349 119.093 278.89 116.852 282.411 114.595" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led3" opacity="0.503384" d="M283.009 191.451C288.327 192.179 293.385 190.905 298.524 189.832" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg></a> 
+                                 
+                                 <button class="btn" onclick='Sent3("CC")'>LED3 ON</button><a id ="Digital3">-</a>
+                                 <button class="btn" onclick='Sent3("DD")'>LED3 OFF</button><br><br>
+                                 
+                              <a>  <svg width="100px" height="60px" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path id ="led4" d="M170.775 263.266C45.3695 89.9489 351.415 57.2556 235.074 265" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.927 294.786C208.714 303.727 197.077 301.397 183.349 292.717" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path  d="M223.931 323.947C209.382 329.705 191.961 332.227 179.771 321.113" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led4" opacity="0.503384" d="M200.609 264.023C205.622 256.118 213.14 177.545 195.739 180.506C177.592 183.597 183.172 214.637 200.609 217.109C230.615 221.366 231.089 172.082 212.779 191.558C204.814 200.032 202.007 211.527 194.927 220.563" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led4" opacity="0.503384" d="M216.241 90.0703C218.01 84.0801 217.416 77.9769 218.486 72" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led4" opacity="0.503384" d="M146.354 105.559C143.63 101.989 141.597 97.8004 139.193 93.9424" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led4" opacity="0.503384" d="M112.935 173.969C108.795 172.811 104.705 171.16 101 168.806" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led4" opacity="0.503384" d="M271.67 121.048C275.349 119.093 278.89 116.852 282.411 114.595" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path id ="led4" opacity="0.503384" d="M283.009 191.451C288.327 192.179 293.385 190.905 298.524 189.832" stroke="#000000" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg></a> 
+                             
+                                 <button class="btn" onclick='Sent4("EE")'>LED4 ON</button><a id ="Digital4">-</a>
+                                 <button class="btn" onclick='Sent4("FF")'>LED4 OFF</button><br><br>
+                                 
+                                 
+                             </div> 
+                 
+         </div>  
+         </div>      
+              
+                        
+                
+                
+                
+                
+                
+   <script>      
+// Variables for username and password
+var usuario = 'sivaprakash';
+var contrasena = 'Prakash1';
+
+// Create the JustGage gauge (assumes JustGage and Raphael scripts are loaded)
+var g = new JustGage({
+  id: "gauge",
+  min: 0,
+  max: 80,
+  title: "Temperature"
+});
+           estadoDigital = "ON";
+
+// Functions to send messages to each digital topic
+function Sent1(dato){
+  var message = new Paho.MQTT.Message(dato);
+  message.destinationName = '/' + usuario + '/Digital1';
+  client.send(message);
+        
+}
+function Sent2(dato){
+  var message = new Paho.MQTT.Message(dato);
+  message.destinationName = '/' + usuario + '/Digital2';
+  client.send(message);
+}
+function Sent3(dato){
+  var message = new Paho.MQTT.Message(dato);
+  message.destinationName = '/' + usuario + '/Digital3';
+  client.send(message);
+}
+function Sent4(dato){
+  var message = new Paho.MQTT.Message(dato);
+  message.destinationName = '/' + usuario + '/Digital4';
+  client.send(message);
+}
+
+// Called when the client connects
+function onConnect() {
+  console.log("onConnect");
+  client.subscribe("/" + usuario + "/temperature");
+  client.subscribe("/" + usuario + "/Digital5");      
+}
+function onFailure(error) {
+  console.error("Connection failed: ", error.errorMessage);
+  // Optionally, retry connection or inform the user
+}
+// Called when the client loses its connection
+function onConnectionLost(responseObject) {
+  if (responseObject.errorCode !== 0) {
+    console.log("onConnectionLost:", responseObject.errorMessage);
+    setTimeout(function() { client.connect(connectOptions); }, 5000);
+  }
+}
+
+// Called when a message arrives
+function onMessageArrived(message) {
+         
+  console.log("Payload:", message.payloadString);
+
+       
+  if (message.destinationName === '/' + usuario + '/temperature') {
+    g.refresh(message.payloadString);
+           
+  }
+        
+   if (message.destinationName === '/' + usuario + '/Digital5' ) {
+     estadoDigital = message.payloadString;
+       if (estadoDigital == "L1OF") {
+              document.getElementById("led1").setAttribute("stroke", "#000000");
+                    console.log("OFF");
+            }
+       else if (estadoDigital == "L1ON") {
+              document.getElementById("led1").setAttribute("stroke", "#ffbf00");
+                    console.log("ON");
+            }  
+       else if (estadoDigital == "L2OF") {
+              document.getElementById("led2").setAttribute("stroke", "#000000");
+                    console.log("OFF");
+            }
+       else if (estadoDigital == "L2ON") {
+              document.getElementById("led2").setAttribute("stroke", "#ffbf00");
+                    console.log("ON");
+            }  
+       else if (estadoDigital == "L3OF") {
+              document.getElementById("led3").setAttribute("stroke", "#000000");
+                    console.log("OFF");
+            }
+       else if (estadoDigital == "L3ON") {
+              document.getElementById("led3").setAttribute("stroke", "#ffbf00");
+                    console.log("ON");
+            }  
+       else if (estadoDigital == "L4OF") {
+              document.getElementById("led4").setAttribute("stroke", "#000000");
+                    console.log("OFF");
+            }
+       else if (estadoDigital == "L4ON") {
+              document.getElementById("led4").setAttribute("stroke", "#ffbf00");
+                    console.log("ON");
+            }  
+       
+          
+           
+           
+    }
+        
+  for (var i = 1; i <= 4; i++) {
+    if (message.destinationName === '/' + usuario + '/Digital' + i) {
+      document.getElementById('Digital' + i).textContent = message.payloadString;
+            estadoDigital = message.payloadString;      
+            if (estadoDigital == "OFF") {
+              document.getElementById("led1").setAttribute("stroke", "#000000");
+                    console.log("OFF");
+            }
+            else if (estadoDigital == "ON") {
+              document.getElementById("led1").setAttribute("stroke", "#ffbf00");
+                    console.log("ON");
+            }
+    }
+  }
+}
+
+
+// Create a unique client ID
+var clientId = "ws" + Math.random();
+
+// Create the MQTT client instance, update host as per your HiveMQ Cloud instance
+var client = new Paho.MQTT.Client(
+  "87e9d52705134b619e0e8bcdc62064f7.s1.eu.hivemq.cloud", // Example: "mycluster.s1.eu.hivemq.cloud"
+  8884,                            // WebSockets SSL port (often 8884 for HiveMQ Cloud)
+  clientId
+);
+
+// Set callback handlers
+client.onConnectionLost = onConnectionLost;
+client.onMessageArrived = onMessageArrived;
+
+// Connection options object
+var connectOptions = {
+  useSSL: true,
+  userName: usuario,
+  password: contrasena,
+  onSuccess: onConnect,
+  onFailure: onFailure,
+  keepAliveInterval: 30
+};
+
+// Connect the client
+client.connect(connectOptions);
+
+         
+        </script>
+ 
+ 
+    <footer class="container-fluid text-center">
+  <p> Powered by Sivaprakash</p>
+</footer>
+</body>             
+</html>
+
+
+
+
+
+
+
